@@ -52,6 +52,6 @@ jobs:
         # --wait: the pull request's "Bit" check waits for the Ripple CI build and fails with it
         run: bitx ci run --wait
         env:
-          BIT_CONFIG_USER_TOKEN: ${{ secrets.BIT_CONFIG_USER_TOKEN }}
+          BIT_CONFIG_USER_TOKEN: ${{ secrets.BIT_CLOUD_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 # <<< bitx ci

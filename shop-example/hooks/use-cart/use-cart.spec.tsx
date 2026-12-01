@@ -1,0 +1,18 @@
+import { renderHook, act } from '@testing-library/react';
+import { useCart } from './use-cart.js';
+
+it('adds items and totals them', () => {
+  const { result } = renderHook(() => useCart());
+  act(() => result.current.add({ id: 'mug', name: 'Coffee mug', cents: 1200 }));
+  act(() => result.current.add({ id: 'mug', name: 'Coffee mug', cents: 1200 }));
+  act(() => result.current.add({ id: 'tee', name: 'T-shirt', cents: 1499 }));
+  expect(result.current.count).toBe(3);
+  expect(result.current.totalCents).toBe(3899);
+});
+
+it('removes items', () => {
+  const { result } = renderHook(() => useCart());
+  act(() => result.current.add({ id: 'mug', name: 'Coffee mug', cents: 1200 }));
+  act(() => result.current.remove('mug'));
+  expect(result.current.count).toBe(0);
+});

@@ -11,73 +11,38 @@
 {
     "apps/storefront": {
         "name": "apps/storefront",
-        "scope": "",
-        "version": "",
-        "defaultScope": "cocycles.shop-example",
+        "scope": "cocycles.shop-example",
+        "version": "0.0.1",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/apps/storefront",
-        "config": {
-            "bitdev.react/react-env@6.0.36": {},
-            "teambit.envs/envs": {
-                "env": "bitdev.react/react-env"
-            }
-        }
+        "rootDir": "shop-example/apps/storefront"
     },
     "hooks/use-cart": {
         "name": "hooks/use-cart",
-        "scope": "",
-        "version": "",
-        "defaultScope": "cocycles.shop-example",
+        "scope": "cocycles.shop-example",
+        "version": "0.0.1",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/hooks/use-cart",
-        "config": {
-            "bitdev.react/react-env@6.0.36": {},
-            "teambit.envs/envs": {
-                "env": "bitdev.react/react-env"
-            }
-        }
+        "rootDir": "shop-example/hooks/use-cart"
     },
     "ui/price-tag": {
         "name": "ui/price-tag",
-        "scope": "",
-        "version": "",
-        "defaultScope": "cocycles.shop-example",
+        "scope": "cocycles.shop-example",
+        "version": "0.0.1",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/ui/price-tag",
-        "config": {
-            "bitdev.react/react-env@6.0.36": {},
-            "teambit.envs/envs": {
-                "env": "bitdev.react/react-env"
-            }
-        }
+        "rootDir": "shop-example/ui/price-tag"
     },
     "ui/product-card": {
         "name": "ui/product-card",
-        "scope": "",
-        "version": "",
-        "defaultScope": "cocycles.shop-example",
+        "scope": "cocycles.shop-example",
+        "version": "0.0.1",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/ui/product-card",
-        "config": {
-            "bitdev.react/react-env@6.0.36": {},
-            "teambit.envs/envs": {
-                "env": "bitdev.react/react-env"
-            }
-        }
+        "rootDir": "shop-example/ui/product-card"
     },
     "utils/format-price": {
         "name": "utils/format-price",
-        "scope": "",
-        "version": "",
-        "defaultScope": "cocycles.shop-example",
+        "scope": "cocycles.shop-example",
+        "version": "0.0.1",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/utils/format-price",
-        "config": {
-            "bitdev.node/node-env@6.0.29": {},
-            "teambit.envs/envs": {
-                "env": "bitdev.node/node-env"
-            }
-        }
+        "rootDir": "shop-example/utils/format-price"
     },
     "$schema-version": "17.0.0"
 }

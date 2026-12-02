@@ -7,3 +7,8 @@ it('formats cents as dollars', () => {
 it('formats other currencies', () => {
   expect(formatPrice(500, 'EUR', 'de-DE').replace(/\s/g, ' ')).toEqual('5,00 €');
 });
+
+it('shows a label for a zero price', () => {
+  expect(formatPrice(0, { freeLabel: 'Free' })).toEqual('Free');
+  expect(formatPrice(0)).toEqual('$0.00');
+});

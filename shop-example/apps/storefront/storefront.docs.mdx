@@ -1,20 +1,27 @@
 ---
-description: 'A storefront app.'
-labels: ['app', 'react']
+description: The shop's storefront - a product catalog and a cart, built from the shop's components.
+labels: ['app', 'react', 'commerce']
 ---
 
-A React application for storefront. 
+The storefront is a small React app (Vite, React Router) that puts the shop's components together: a catalog
+of [`ProductCard`](https://bit.cloud/cocycles/shop-example/ui/product-card)s, a cart kept by
+[`useCart`](https://bit.cloud/cocycles/shop-example/hooks/use-cart), and prices shown by
+[`PriceTag`](https://bit.cloud/cocycles/shop-example/ui/price-tag). Change one of them and the storefront
+gets a new version that shows the change.
 
-## Run the application
+The **StorefrontBasic** preview runs the whole app: add a few products, then open the cart.
 
-Import the app and add the following config to your workspace.jsonc:
+## Run it
 
+In a workspace with the app:
+
+```sh
+bitx run storefront
 ```
-bit use storefront 
-```
 
-To run the app locally, run the following:
+## What's inside
 
-```
-bit run storefront 
-```
+| Route | |
+| --- | --- |
+| `/` | the catalog: every product, with "Add to cart" |
+| `/cart` | the cart: each line with its quantity and price, the total, and a button to drop a line |

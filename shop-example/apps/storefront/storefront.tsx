@@ -3,12 +3,13 @@ import { ProductCard, type Product } from '@cocycles/shop-example.ui.product-car
 import { PriceTag } from '@cocycles/shop-example.ui.price-tag';
 import { useCart } from '@cocycles/shop-example.hooks.use-cart';
 
-const page = { fontFamily: 'system-ui, -apple-system, sans-serif', maxWidth: 720, margin: '0 auto', padding: '48px 24px', color: '#1a1a1a' } as const;
+const page = { fontFamily: 'system-ui, -apple-system, sans-serif', maxWidth: 880, margin: '0 auto', padding: '48px 24px', color: '#1a1a1a' } as const;
 
 export const products: Product[] = [
-  { id: 'mug', name: 'Coffee mug', cents: 1200 },
-  { id: 'tee', name: 'T-shirt', cents: 1499, wasCents: 1999 },
-  { id: 'cap', name: 'Cap', cents: 900 },
+  { id: 'mug', name: 'Coffee mug', description: 'Stoneware, 350 ml', cents: 1200, image: '☕', color: '#fef3c7' },
+  { id: 'tee', name: 'T-shirt', description: 'Organic cotton', cents: 1499, wasCents: 1999, image: '👕', color: '#dbeafe' },
+  { id: 'cap', name: 'Cap', description: 'One size', cents: 900, image: '🧢', color: '#dcfce7' },
+  { id: 'tote', name: 'Tote bag', description: 'Canvas, fits a laptop', cents: 1800, wasCents: 2400, image: '👜', color: '#fce7f3' },
 ];
 
 export function Storefront() {

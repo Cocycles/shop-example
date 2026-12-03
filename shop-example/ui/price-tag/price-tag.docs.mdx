@@ -1,17 +1,41 @@
 ---
-description: A PriceTag component.
+description: A product's price, with the old price and the saving when it's on sale.
+labels: ['react', 'ui', 'commerce']
 ---
 
 import { PriceTag } from './price-tag';
 
-## Basic usage
-
-Use the price tag component:
-
-```js
-<PriceTag />
-```
+`PriceTag` shows a price from an amount in cents, formatted for its currency by
+[`format-price`](https://bit.cloud/cocycles/shop-example/utils/format-price). Give it the price before a
+discount and it strikes that through and shows the saving.
 
 ```js live
-<PriceTag />
+<PriceTag cents={1499} wasCents={1999} />
 ```
+
+## Free items
+
+A zero price can read as a word instead of `$0.00`:
+
+```js live
+<PriceTag cents={0} freeLabel="Free" />
+```
+
+## Currencies and sizes
+
+```js live
+<div style={{ display: 'grid', gap: 12 }}>
+  <PriceTag cents={2450} currency="EUR" />
+  <PriceTag cents={8900} wasCents={12900} size="lg" />
+</div>
+```
+
+## Props
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `cents` | `number` | | the price, in cents |
+| `wasCents` | `number` | | the price before a discount; shown only when it's higher than `cents` |
+| `currency` | `string` | `'USD'` | an ISO 4217 currency code |
+| `freeLabel` | `string` | | the text shown instead of a zero price |
+| `size` | `'md' \| 'lg'` | `'md'` | `lg` for a product page |

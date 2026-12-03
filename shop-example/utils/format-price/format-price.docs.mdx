@@ -1,10 +1,40 @@
 ---
-labels: ['FormatPrice', 'module']
-description: 'A FormatPrice module.'
+description: Formats an amount in cents as a localized price - $19.99, 24,50 €, or "Free".
+labels: ['utility', 'commerce', 'i18n']
 ---
 
-A formatPrice module.
+`formatPrice` turns an amount in cents into a price for people to read, with the currency symbol and the
+digit grouping of a locale. Keeping amounts in cents avoids floating-point surprises: `1999`, never `19.99`.
 
 ```ts
-formatPrice();
+import { formatPrice } from '@cocycles/shop-example.utils.format-price';
+
+formatPrice(1999); // "$19.99"
+formatPrice(2450, 'EUR'); // "€24.50"
+formatPrice(2450, 'EUR', 'de-DE'); // "24,50 €"
+formatPrice(123456, 'JPY', 'ja-JP'); // "￥1,235" (yen has no cents: rounded)
 ```
+
+## Free items
+
+A zero price can read as a word instead of `$0.00`:
+
+```ts
+formatPrice(0, { freeLabel: 'Free' }); // "Free"
+formatPrice(0); // "$0.00"
+```
+
+## Signature
+
+```ts
+formatPrice(cents: number, currency?: string, locale?: string): string
+formatPrice(cents: number, options: { currency?: string; locale?: string; freeLabel?: string }): string
+```
+
+| | Default | |
+| --- | --- | --- |
+| `currency` | `'USD'` | an ISO 4217 currency code |
+| `locale` | `'en-US'` | a BCP 47 locale, for the symbol's position and the separators |
+| `freeLabel` | | the text returned for a zero price |
+
+[`PriceTag`](https://bit.cloud/cocycles/shop-example/ui/price-tag) shows prices with it.

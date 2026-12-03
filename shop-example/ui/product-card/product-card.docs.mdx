@@ -1,17 +1,35 @@
 ---
-description: A ProductCard component.
+description: A product in a grid or a list - picture, name, price, and an "Add to cart" button.
+labels: ['react', 'ui', 'commerce']
 ---
 
 import { ProductCard } from './product-card';
 
-## Basic usage
-
-Use the product card component:
-
-```js
-<ProductCard />
-```
+`ProductCard` shows one product: its picture, name and description, and its price as a
+[`PriceTag`](https://bit.cloud/cocycles/shop-example/ui/price-tag). A product with an old price gets a
+"Sale" badge. Pass `onAdd` and the card gets an "Add to cart" button.
 
 ```js live
-<ProductCard />
+<ProductCard
+  product={{ id: 'tee', name: 'T-shirt', description: 'Organic cotton', cents: 1499, wasCents: 1999, image: '👕', color: '#dbeafe' }}
+  onAdd={(product) => alert(`${product.name} added`)}
+/>
 ```
+
+## In a grid
+
+```js live
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 16 }}>
+  <ProductCard product={{ id: 'mug', name: 'Coffee mug', cents: 1200, image: '☕', color: '#fef3c7' }} />
+  <ProductCard product={{ id: 'cap', name: 'Cap', cents: 900, image: '🧢', color: '#dcfce7' }} />
+</div>
+```
+
+## Props
+
+| Prop | Type | |
+| --- | --- | --- |
+| `product` | `Product` | `{ id, name, cents, wasCents?, description?, image?, color? }` |
+| `onAdd` | `(product: Product) => void` | shows the "Add to cart" button |
+
+The [storefront](https://bit.cloud/cocycles/shop-example/apps/storefront) app renders its catalog with it.

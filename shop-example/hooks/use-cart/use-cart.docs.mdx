@@ -1,17 +1,32 @@
 ---
-description: 'A useCart React Hook.'
-labels: ['hook', 'react']
+description: A shopping cart as React state - add and drop items, with the item count and the total.
+labels: ['react', 'hook', 'commerce']
 ---
 
-A react hook for incrementing the state of count by 1 each time increment() is invoked.
-
-## Get started
-
-Install and use the hook in your components:
+`useCart` keeps a shopping cart in a component's state. Adding an item that's already in the cart raises
+its quantity instead of adding a second line. The item count and the total (in cents) are kept up to date.
 
 ```tsx
-export function MyComponent() {
-  const response = useCounter();
-  return <div onClick={response.increment}>The count is {response.count}</div>;
+import { useCart } from '@cocycles/shop-example.hooks.use-cart';
+
+export function BuyButton() {
+  const cart = useCart();
+  return (
+    <button onClick={() => cart.add({ id: 'mug', name: 'Coffee mug', cents: 1200 })}>
+      Add a mug ({cart.count} in the cart)
+    </button>
+  );
 }
 ```
+
+Try it in the **MiniCart** preview: add the same product twice and its quantity goes up.
+
+## What it returns
+
+| | Type | |
+| --- | --- | --- |
+| `items` | `CartItem[]` | `{ id, name, cents, quantity }`, in the order they were first added |
+| `add(item)` | `(item: { id, name, cents }) => void` | adds one, or raises the quantity of an item already in the cart |
+| `remove(id)` | `(id: string) => void` | drops the line, whatever its quantity |
+| `count` | `number` | the number of items, quantities included |
+| `totalCents` | `number` | the total, in cents: show it with a [`PriceTag`](https://bit.cloud/cocycles/shop-example/ui/price-tag) |

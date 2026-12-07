@@ -6,7 +6,7 @@ import { useCart } from '@cocycles/shop-example.hooks.use-cart';
 const page = { fontFamily: 'system-ui, -apple-system, sans-serif', maxWidth: 720, margin: '0 auto', padding: '48px 24px', color: '#1a1a1a' } as const;
 
 export const products: Product[] = [
-  { id: 'mug', name: 'Coffee mug', cents: 1200 },
+  { id: 'mug', name: 'Coffee mug (12 oz)', cents: 1200 },
   { id: 'tee', name: 'T-shirt', cents: 1499, wasCents: 1999 },
   { id: 'cap', name: 'Cap', cents: 900 },
 ];

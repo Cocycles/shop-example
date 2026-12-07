@@ -18,13 +18,16 @@ export function useCart() {
 
   const remove = (id: string) => setItems((current) => current.filter((i) => i.id !== id));
 
-  const { count, totalCents } = useMemo(
-    () => ({
-      count: items.reduce((n, i) => n + i.quantity, 0),
-      totalCents: items.reduce((n, i) => n + i.cents * i.quantity, 0),
-    }),
-    [items]
-  );
+  // one pass over the items for both the count and the total
+  const { count, totalCents } = useMemo(() => {
+    let count = 0;
+    let totalCents = 0;
+    for (const i of items) {
+      count += i.quantity;
+      totalCents += i.cents * i.quantity;
+    }
+    return { count, totalCents };
+  }, [items]);
 
   return { items, add, remove, count, totalCents };
 }

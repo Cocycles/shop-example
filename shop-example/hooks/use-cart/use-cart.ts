@@ -4,7 +4,7 @@ export type CartItem = { id: string; name: string; cents: number; quantity: numb
 
 /**
  * Keeps a shopping cart: add and remove items, with the item count and total in cents.
- * Adding an item that's already in the cart raises its quantity.
+ * Adding an item that's already in the cart raises its quantity by one.
  */
 export function useCart() {
   const [items, setItems] = useState<CartItem[]>([]);

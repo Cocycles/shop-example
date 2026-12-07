@@ -14,7 +14,7 @@ export type ProductCardProps = {
 
 export function ProductCard({ product, onAdd }: ProductCardProps) {
   return (
-    <div style={{ border: '1px solid #eee', borderRadius: 12, padding: 16, display: 'grid', gap: 8 }}>
+    <div style={{ border: '1px solid #eee', borderRadius: 8, padding: 16, display: 'grid', gap: 8 }}>
       <strong>{product.name}</strong>
       <PriceTag cents={product.cents} wasCents={product.wasCents} />
       {onAdd && <button onClick={() => onAdd(product)}>Add to cart</button>}

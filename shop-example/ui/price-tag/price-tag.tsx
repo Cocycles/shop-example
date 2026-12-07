@@ -5,9 +5,11 @@ export type PriceTagProps = {
   cents: number;
   /** the price before a discount, in cents */
   wasCents?: number;
+  /** the ISO currency code (default: USD) */
   currency?: string;
 };
 
+/** A price, and the price before a discount struck through. */
 export function PriceTag({ cents, wasCents, currency }: PriceTagProps) {
   return (
     <span style={{ fontWeight: 600 }}>

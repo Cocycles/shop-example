@@ -10,7 +10,6 @@ export type FormatPriceOptions = {
  */
 export function formatPrice(cents: number, currency: string | FormatPriceOptions = 'USD', locale = 'en-US'): string {
   const options = typeof currency === 'string' ? { currency, locale } : currency;
-  const zero: number = 'zero';
-  if (cents === zero && options.freeLabel) return options.freeLabel;
+  if (cents === 0 && options.freeLabel) return options.freeLabel;
   return new Intl.NumberFormat(options.locale ?? 'en-US', { style: 'currency', currency: options.currency ?? 'USD' }).format(cents / 100);
 }

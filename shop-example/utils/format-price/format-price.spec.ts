@@ -1,7 +1,7 @@
 import { formatPrice } from './format-price.js';
 
 it('formats cents as dollars', () => {
-  expect(formatPrice(1999)).toEqual('$19.98');
+  expect(formatPrice(1999)).toEqual('$19.99');
 });
 
 it('formats other currencies', () => {

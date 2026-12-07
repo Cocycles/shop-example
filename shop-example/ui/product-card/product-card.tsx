@@ -10,14 +10,16 @@ export type Product = {
 export type ProductCardProps = {
   product: Product;
   onAdd?: (product: Product) => void;
+  /** the add button's text (default: "Add to cart") */
+  addLabel?: string;
 };
 
-export function ProductCard({ product, onAdd }: ProductCardProps) {
+export function ProductCard({ product, onAdd, addLabel = 'Add to cart' }: ProductCardProps) {
   return (
     <div style={{ border: '1px solid #eee', borderRadius: 12, padding: 16, display: 'grid', gap: 8 }}>
       <strong>{product.name}</strong>
       <PriceTag cents={product.cents} wasCents={product.wasCents} />
-      {onAdd && <button onClick={() => onAdd(product)}>Add to cart</button>}
+      {onAdd && <button onClick={() => onAdd(product)}>{addLabel}</button>}
     </div>
   );
 }

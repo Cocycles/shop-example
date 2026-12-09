@@ -25,17 +25,10 @@
     },
     "ui/badge": {
         "name": "ui/badge",
-        "scope": "",
-        "version": "",
-        "defaultScope": "cocycles.shop-example",
+        "scope": "cocycles.shop-example",
+        "version": "0.0.1",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/ui/badge",
-        "config": {
-            "bitdev.react/react-env@6.0.36": {},
-            "teambit.envs/envs": {
-                "env": "bitdev.react/react-env"
-            }
-        }
+        "rootDir": "shop-example/ui/badge"
     },
     "ui/price-tag": {
         "name": "ui/price-tag",

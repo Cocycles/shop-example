@@ -12,3 +12,7 @@ it('shows a label for a zero price', () => {
   expect(formatPrice(0, { freeLabel: 'Free' })).toEqual('Free');
   expect(formatPrice(0)).toEqual('$0.00');
 });
+
+it('formats yen without decimals', () => {
+  expect(formatPrice(500, 'JPY', 'ja-JP')).toEqual('￥500');
+});

@@ -9,7 +9,7 @@ export type PriceTagProps = {
   currency?: string;
 };
 
-/** A price, and the price before a discount struck through. */
+/** A price, and the price before a discount struck through (a discount only when it is lower). */
 export function PriceTag({ cents, wasCents, currency }: PriceTagProps) {
   return (
     <span style={{ fontWeight: 600 }}>

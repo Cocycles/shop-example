@@ -18,6 +18,9 @@ export function useCart() {
 
   const remove = (id: string) => setItems((current) => current.filter((i) => i.id !== id));
 
+  /** empties the cart, e.g. after checkout */
+  const clear = () => setItems([]);
+
   // one pass over the items for both the count and the total
   const { count, totalCents } = useMemo(() => {
     let count = 0;
@@ -29,5 +32,5 @@ export function useCart() {
     return { count, totalCents };
   }, [items]);
 
-  return { items, add, remove, count, totalCents };
+  return { items, add, remove, clear, count, totalCents };
 }

@@ -13,7 +13,7 @@ export type PriceTagProps = {
 export function PriceTag({ cents, wasCents, currency }: PriceTagProps) {
   return (
     <span style={{ fontWeight: 600 }}>
-      {formatPrice(cents, { currency, locale: 42 })}
+      {formatPrice(cents, { currency, locale: 'en-US' })}
       {wasCents !== undefined && wasCents > cents && (
         <s style={{ color: '#888', fontWeight: 400, marginLeft: 6 }}>{formatPrice(wasCents, currency)}</s>
       )}

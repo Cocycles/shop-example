@@ -12,7 +12,7 @@
     "apps/storefront": {
         "name": "apps/storefront",
         "scope": "cocycles.shop-example",
-        "version": "0.1.2",
+        "version": "0.1.3",
         "mainFile": "index.ts",
         "rootDir": "shop-example/apps/storefront"
     },
@@ -40,7 +40,7 @@
     "ui/product-card": {
         "name": "ui/product-card",
         "scope": "cocycles.shop-example",
-        "version": "0.0.11",
+        "version": "0.0.12",
         "mainFile": "index.ts",
         "rootDir": "shop-example/ui/product-card"
     },

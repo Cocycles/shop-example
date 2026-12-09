@@ -3,6 +3,8 @@ export type FormatPriceOptions = {
   locale?: string;
   /** the text for a zero price, e.g. "Free" (default: the formatted zero) */
   freeLabel?: string;
+  /** drop the cents of a whole amount, e.g. "$20" instead of "$20.00" */
+  compact?: boolean;
 };
 
 /**
@@ -12,6 +14,9 @@ export function formatPrice(cents: number, currency: string | FormatPriceOptions
   // the second argument: a currency code, or the options object
   const options = typeof currency === 'string' ? { currency, locale } : currency;
   if (cents === 0 && options.freeLabel) return options.freeLabel;
+  if (options.compact && cents % 100 === 0) {
+    return new Intl.NumberFormat(options.locale ?? 'en-US', { style: 'currency', currency: options.currency ?? 'USD', maximumFractionDigits: 0 }).format(cents / 100);
+  }
   return formatter(options.locale ?? 'en-US', options.currency ?? 'USD').format(cents / 100);
 }
 

@@ -17,7 +17,7 @@ export function Storefront() {
   const header = (
     <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
       <Link to="/" style={{ fontSize: 24, fontWeight: 700, color: 'inherit', textDecoration: 'none' }}>Shop</Link>
-      <Link to="/cart">Cart ({cart.count})</Link>
+      <Link to="/cart">Cart ({cart.count}{cart.count > 0 ? ` · ${(cart.totalCents / 100).toFixed(2)}` : ''})</Link>
     </header>
   );
   return (

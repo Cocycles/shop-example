@@ -16,3 +16,10 @@ it('removes items', () => {
   act(() => result.current.remove('mug'));
   expect(result.current.count).toBe(0);
 });
+
+it('clears the cart', () => {
+  const { result } = renderHook(() => useCart());
+  act(() => result.current.add({ id: 'mug', name: 'Coffee mug', cents: 1200 }));
+  act(() => result.current.clear());
+  expect(result.current.count).toBe(0);
+});

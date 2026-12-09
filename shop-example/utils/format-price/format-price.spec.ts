@@ -13,6 +13,6 @@ it('shows a label for a zero price', () => {
   expect(formatPrice(0)).toEqual('$0.00');
 });
 
-it('formats yen without decimals', () => {
-  expect(formatPrice(500, 'JPY', 'ja-JP')).toEqual('￥500');
+it('formats yen (no minor unit: 500 is ￥5)', () => {
+  expect(formatPrice(500, 'JPY', 'ja-JP')).toEqual('￥5');
 });

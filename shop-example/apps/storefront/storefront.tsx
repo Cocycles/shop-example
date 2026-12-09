@@ -38,7 +38,7 @@ export function Storefront() {
           path="/cart"
           element={
             <div>
-              {cart.items.length === 0 && <p>Your cart is empty.</p>}
+              {cart.items.length === 0 && <p>Your cart is empty. <Link to="/">Keep shopping</Link></p>}
               {cart.items.map((i) => (
                 <div key={i.id} style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 8 }}>
                   <span>{i.quantity} × {i.name}</span>

@@ -28,7 +28,12 @@
         "scope": "cocycles.shop-example",
         "version": "0.0.2",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/ui/badge"
+        "rootDir": "shop-example/ui/badge",
+        "config": {
+            "teambit.component/deprecation": {
+                "deprecate": true
+            }
+        }
     },
     "ui/price-tag": {
         "name": "ui/price-tag",

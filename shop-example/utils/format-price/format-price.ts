@@ -12,5 +12,17 @@ export function formatPrice(cents: number, currency: string | FormatPriceOptions
   // the second argument: a currency code, or the options object
   const options = typeof currency === 'string' ? { currency, locale } : currency;
   if (cents === 0 && options.freeLabel) return options.freeLabel;
-  return new Intl.NumberFormat(options.locale ?? 'en-US', { style: 'currency', currency: options.currency ?? 'USD' }).format(cents / 100);
+  return formatter(options.locale ?? 'en-US', options.currency ?? 'USD').format(cents / 100);
+}
+
+// one Intl.NumberFormat per locale and currency: building one is far slower than formatting with it
+const formatters = new Map<string, Intl.NumberFormat>();
+function formatter(locale: string, currency: string): Intl.NumberFormat {
+  const key = `${locale}|${currency}`;
+  let f = formatters.get(key);
+  if (!f) {
+    f = new Intl.NumberFormat(locale, { style: 'currency', currency });
+    formatters.set(key, f);
+  }
+  return f;
 }

@@ -18,6 +18,9 @@ export function useCart() {
 
   const remove = (id: string) => setItems((current) => current.filter((i) => i.id !== id));
 
+  /** whether an item is in the cart */
+  const has = (id: string) => items.some((i) => i.id === id);
+
   /** empties the cart, e.g. after checkout */
   const clear = () => setItems([]);
 
@@ -32,5 +35,5 @@ export function useCart() {
     return { count, totalCents };
   }, [items]);
 
-  return { items, add, remove, clear, count, totalCents };
+  return { items, add, remove, clear, has, count, totalCents };
 }

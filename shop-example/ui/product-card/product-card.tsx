@@ -5,6 +5,8 @@ export type Product = {
   name: string;
   cents: number;
   wasCents?: number;
+  /** none left: the add button is disabled */
+  soldOut?: boolean;
 };
 
 export type ProductCardProps = {
@@ -19,7 +21,11 @@ export function ProductCard({ product, onAdd, addLabel = 'Add to cart' }: Produc
     <div style={{ border: '1px solid #eee', borderRadius: 8, padding: 16, display: 'grid', gap: 8 }}>
       <strong>{product.name}</strong>
       <PriceTag cents={product.cents} wasCents={product.wasCents} />
-      {onAdd && <button onClick={() => onAdd(product)}>{addLabel}</button>}
+      {onAdd && (
+        <button disabled={product.soldOut} onClick={() => onAdd(product)}>
+          {product.soldOut ? 'Sold out' : addLabel}
+        </button>
+      )}
     </div>
   );
 }

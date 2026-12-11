@@ -11,6 +11,7 @@ export type FormatPriceOptions = {
  * Formats an amount in cents as a localized price, e.g. `formatPrice(1999)` returns `$19.99`.
  */
 export function formatPrice(cents: number, currency: string | FormatPriceOptions = 'USD', locale = 'en-US'): string {
+  // a refund or a discount line: "-$5.00", as Intl formats it
   // the second argument: a currency code, or the options object
   const options = typeof currency === 'string' ? { currency, locale } : currency;
   if (cents === 0 && options.freeLabel) return options.freeLabel;

@@ -22,7 +22,7 @@ export function ProductCard({ product, onAdd, addLabel = 'Add to cart' }: Produc
       <strong>{product.name}</strong>
       <PriceTag cents={product.cents} wasCents={product.wasCents} />
       {onAdd && (
-        <button disabled={product.soldOut} onClick={() => onAdd(product)}>
+        <button disabled={product.soldOut} aria-label={`${addLabel}: ${product.name}`} onClick={() => onAdd(product)}>
           {product.soldOut ? 'Sold out' : addLabel}
         </button>
       )}

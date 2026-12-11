@@ -12,7 +12,7 @@ export type Product = {
 export type ProductCardProps = {
   product: Product;
   onAdd?: (product: Product) => void;
-  /** the add button's text (default: "Add to cart"), e.g. "Add to bag" */
+  /** the add button's visible text (default: "Add to cart"), e.g. "Add to bag" */
   addLabel?: string;
 };
 
@@ -22,7 +22,7 @@ export function ProductCard({ product, onAdd, addLabel = 'Add to cart' }: Produc
       <strong>{product.name}</strong>
       <PriceTag cents={product.cents} wasCents={product.wasCents} />
       {onAdd && (
-        <button disabled={product.soldOut} onClick={() => onAdd(product)}>
+        <button disabled={product.soldOut} aria-label={`${addLabel}: ${product.name}`} onClick={() => onAdd(product)}>
           {product.soldOut ? 'Sold out' : addLabel}
         </button>
       )}

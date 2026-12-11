@@ -5,7 +5,7 @@ export type Product = {
   name: string;
   cents: number;
   wasCents?: number;
-  /** none left: the add button is disabled */
+  /** none left: the add button is disabled and reads "Sold out" */
   soldOut?: boolean;
 };
 

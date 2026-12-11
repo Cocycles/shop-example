@@ -21,7 +21,7 @@ export function useCart() {
   /** whether an item is in the cart, whatever its quantity */
   const has = (id: string) => items.some((i) => i.id === id);
 
-  /** empties the cart, e.g. after checkout */
+  /** empties the cart, e.g. after checkout or a cancelled order */
   const clear = () => setItems([]);
 
   // one pass over the items for both the count and the total

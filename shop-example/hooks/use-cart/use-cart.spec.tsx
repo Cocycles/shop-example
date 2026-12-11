@@ -28,5 +28,5 @@ it('counts a re-added item twice', () => {
   const { result } = renderHook(() => useCart());
   act(() => result.current.add({ id: 'cap', name: 'Cap', cents: 900 }));
   act(() => result.current.add({ id: 'cap', name: 'Cap', cents: 900 }));
-  expect(result.current.items[0].quantity).toBe(3);
+  expect(result.current.items[0].quantity).toBe(2);
 });

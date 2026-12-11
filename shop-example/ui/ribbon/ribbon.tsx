@@ -10,7 +10,7 @@ export type RibbonProps = {
 /**
  * A corner ribbon for a product card: "New", "Sale", "-20%".
  */
-export function Ribbon({ children, color = '#e11d48' }: RibbonProps) {
+export function Ribbon({ children, color = '#dc2626' }: RibbonProps) {
   return (
     <span style={{ position: 'absolute', top: 8, right: -4, background: color, color: 'white', padding: '2px 8px', fontSize: 12 }}>
       {children}

@@ -46,17 +46,10 @@
     },
     "ui/ribbon": {
         "name": "ui/ribbon",
-        "scope": "",
-        "version": "",
-        "defaultScope": "cocycles.shop-example",
+        "scope": "cocycles.shop-example",
+        "version": "0.0.1",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/ui/ribbon",
-        "config": {
-            "bitdev.react/react-env@6.0.36": {},
-            "teambit.envs/envs": {
-                "env": "bitdev.react/react-env"
-            }
-        }
+        "rootDir": "shop-example/ui/ribbon"
     },
     "utils/format-price": {
         "name": "utils/format-price",

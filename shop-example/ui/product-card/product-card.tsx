@@ -12,7 +12,7 @@ export type Product = {
 export type ProductCardProps = {
   product: Product;
   onAdd?: (product: Product) => void;
-  /** the add button's text (default: "Add to cart"), e.g. "Add to bag" */
+  /** the add button's visible text (default: "Add to cart"), e.g. "Add to bag" */
   addLabel?: string;
 };
 

@@ -8,7 +8,7 @@ const page = { fontFamily: 'system-ui, -apple-system, sans-serif', maxWidth: 720
 export const products: Product[] = [
   { id: 'mug', name: 'Coffee mug (12 oz)', cents: 1200 },
   { id: 'tee', name: 'T-shirt', cents: 1499, wasCents: 1999 },
-  { id: 'cap', name: 'Baseball cap', cents: 900 },
+  { id: 'cap', name: 'Cap', cents: 900 },
 ];
 
 export function Storefront() {

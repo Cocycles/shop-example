@@ -23,18 +23,6 @@
         "mainFile": "index.ts",
         "rootDir": "shop-example/hooks/use-cart"
     },
-    "ui/badge": {
-        "name": "ui/badge",
-        "scope": "cocycles.shop-example",
-        "version": "0.0.3",
-        "mainFile": "index.ts",
-        "rootDir": "shop-example/ui/badge",
-        "config": {
-            "teambit.component/remove": {
-                "removed": true
-            }
-        }
-    },
     "ui/price-tag": {
         "name": "ui/price-tag",
         "scope": "cocycles.shop-example",

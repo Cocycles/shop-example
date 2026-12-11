@@ -40,7 +40,7 @@
     "ui/ribbon": {
         "name": "ui/ribbon",
         "scope": "cocycles.shop-example",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "mainFile": "index.ts",
         "rootDir": "shop-example/ui/ribbon"
     },

@@ -12,7 +12,7 @@
     "apps/storefront": {
         "name": "apps/storefront",
         "scope": "cocycles.shop-example",
-        "version": "0.1.12",
+        "version": "0.1.13",
         "mainFile": "index.ts",
         "rootDir": "shop-example/apps/storefront"
     },
@@ -26,14 +26,14 @@
     "ui/price-tag": {
         "name": "ui/price-tag",
         "scope": "cocycles.shop-example",
-        "version": "0.0.13",
+        "version": "0.0.14",
         "mainFile": "index.ts",
         "rootDir": "shop-example/ui/price-tag"
     },
     "ui/product-card": {
         "name": "ui/product-card",
         "scope": "cocycles.shop-example",
-        "version": "0.0.17",
+        "version": "0.0.18",
         "mainFile": "index.ts",
         "rootDir": "shop-example/ui/product-card"
     },

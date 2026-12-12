@@ -21,7 +21,7 @@ export function formatPrice(cents: number, currency: string | FormatPriceOptions
   return formatter(options.locale ?? 'en-US', options.currency ?? 'USD').format(cents / 100);
 }
 
-// one Intl.NumberFormat per locale and currency, kept for the process: building one is far slower than formatting with it
+// one Intl.NumberFormat per locale and currency (kept for the process): building one is far slower than formatting with it
 const formatters = new Map<string, Intl.NumberFormat>();
 function formatter(locale: string, currency: string): Intl.NumberFormat {
   const key = `${locale}|${currency}`;

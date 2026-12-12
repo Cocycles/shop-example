@@ -18,7 +18,7 @@ export function useCart() {
 
   const remove = (id: string) => setItems((current) => current.filter((i) => i.id !== id));
 
-  /** whether an item is in the cart, whatever its quantity */
+  /** whether an item is in the cart (whatever its quantity) */
   const has = (id: string) => items.some((i) => i.id === id);
 
   /** empties the cart, e.g. after checkout, or after a cancelled order */

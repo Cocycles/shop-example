@@ -5,7 +5,7 @@ export type PriceTagProps = {
   cents: number;
   /** the price before a discount, in cents */
   wasCents?: number;
-  /** the ISO currency code (default: USD) */
+  /** the ISO 4217 currency code (default: USD) */
   currency?: string;
 };
 

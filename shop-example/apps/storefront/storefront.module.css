@@ -9,4 +9,6 @@
 
 .empty {
   color: #6b6b6b;
+.total {
+  font-weight: 600;
 }

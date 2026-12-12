@@ -19,7 +19,7 @@ export type ProductCardProps = {
 export function ProductCard({ product, onAdd, addLabel = 'Add to cart' }: ProductCardProps) {
   return (
     <div style={{ border: '1px solid #eee', borderRadius: 12, padding: 16, display: 'grid', gap: 8 }}>
-      <strong>{product.name}</strong>
+      <strong title={product.name}>{product.name}</strong>
       <PriceTag cents={product.cents} wasCents={product.wasCents} />
       {onAdd && (
         <button disabled={product.soldOut} aria-label={`${addLabel}: ${product.name}`} onClick={() => onAdd(product)}>

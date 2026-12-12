@@ -12,14 +12,14 @@
     "apps/storefront": {
         "name": "apps/storefront",
         "scope": "cocycles.shop-example",
-        "version": "0.1.31",
+        "version": "0.1.32",
         "mainFile": "index.ts",
         "rootDir": "shop-example/apps/storefront"
     },
     "hooks/use-cart": {
         "name": "hooks/use-cart",
         "scope": "cocycles.shop-example",
-        "version": "0.1.2",
+        "version": "0.1.3",
         "mainFile": "index.ts",
         "rootDir": "shop-example/hooks/use-cart"
     },

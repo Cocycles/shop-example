@@ -12,7 +12,7 @@
     "apps/storefront": {
         "name": "apps/storefront",
         "scope": "cocycles.shop-example",
-        "version": "0.1.29",
+        "version": "0.1.30",
         "mainFile": "index.ts",
         "rootDir": "shop-example/apps/storefront"
     },

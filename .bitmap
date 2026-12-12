@@ -42,7 +42,12 @@
         "scope": "cocycles.shop-example",
         "version": "0.2.0",
         "mainFile": "index.ts",
-        "rootDir": "shop-example/ui/ribbon"
+        "rootDir": "shop-example/ui/ribbon",
+        "config": {
+            "teambit.component/remove": {
+                "removed": true
+            }
+        }
     },
     "utils/format-price": {
         "name": "utils/format-price",

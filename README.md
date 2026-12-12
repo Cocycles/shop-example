@@ -22,3 +22,5 @@ Every pull request gets a lane and a "Bit" check with the components it changes 
 `main` tags and exports them (`.github/workflows/bit.yml`, written by `bitx ci init`).
 
 The shop's components are released by Bit CI on merge.
+
+Releases: Bit CI tags on merge.

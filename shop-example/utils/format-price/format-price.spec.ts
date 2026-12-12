@@ -16,3 +16,7 @@ it('shows a label for a zero price', () => {
 it('formats yen (no minor unit: 500 is ￥5)', () => {
   expect(formatPrice(500, 'JPY', 'ja-JP')).toEqual('￥5');
 });
+
+it('formats a whole amount compactly', () => {
+  expect(formatPrice(2000, { compact: true })).toEqual('$20');
+});

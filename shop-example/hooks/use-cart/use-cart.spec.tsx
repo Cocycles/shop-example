@@ -30,3 +30,9 @@ it('counts a re-added item twice', () => {
   act(() => result.current.add({ id: 'cap', name: 'Cap', cents: 900 }));
   expect(result.current.items[0].quantity).toBe(2);
 });
+
+it('has() finds an added item', () => {
+  const { result } = renderHook(() => useCart());
+  act(() => result.current.add({ id: 'tee', name: 'T-shirt', cents: 1499 }));
+  expect(result.current.has('mug')).toBe(true);
+});

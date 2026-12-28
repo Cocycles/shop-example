@@ -1,4 +1,5 @@
 node_modules/
-build/
 dist/
-.bit/
+build/
+# Bit's local scope, when it isn't in .git (bitx init --standalone)
+/.bit/
